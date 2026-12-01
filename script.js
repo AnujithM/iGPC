@@ -59,9 +59,18 @@ for(const v of allVideos){
     bar.append(play,seek);
     if(v===film)bar.append(mediaButton('media-sound','Unmute project film',()=>{v.muted=!v.muted;updateVideoUI(v);}));
     if(document.fullscreenEnabled){
-      const fs=mediaButton('media-fullscreen','Toggle full screen',()=>{
-        const operation=document.fullscreenElement?document.exitFullscreen():wrap.requestFullscreen();operation.catch(()=>{});
-      });fs.textContent='⛶';bar.append(fs);
+      const fs=mediaButton('media-fullscreen','Enter fullscreen',()=>{
+        const operation=document.fullscreenElement===wrap?document.exitFullscreen():wrap.requestFullscreen();operation.catch(()=>{});
+      });
+      const ns='http://www.w3.org/2000/svg',icon=document.createElementNS(ns,'svg'),corners=document.createElementNS(ns,'path');
+      icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.setAttribute('focusable','false');
+      icon.append(corners);fs.append(icon);bar.append(fs);
+      const syncFullscreen=()=>{
+        const active=document.fullscreenElement===wrap;
+        corners.setAttribute('d',active?'M9 3v6H3 M15 3v6h6 M21 15h-6v6 M3 15h6v6':'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6');
+        fs.title=active?'Exit fullscreen':'Enter fullscreen';fs.setAttribute('aria-label',fs.title);
+      };
+      document.addEventListener('fullscreenchange',syncFullscreen);syncFullscreen();
     }
     wrap.append(bar);v.controls=false;
   }

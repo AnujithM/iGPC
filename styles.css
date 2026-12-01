@@ -64,7 +64,7 @@
 .media-strip button { display:grid; place-items:center; min-width:2.75rem; min-height:2.75rem; border:0; background:transparent; color:white; font-size:.9rem; font-weight:600; line-height:1; }
 .media-strip input { flex:1; min-width:0; height:2rem; margin:0; cursor:pointer; accent-color:#c2b6ff; }
 .media-strip :focus-visible { outline:2px solid white; outline-offset:-2px; }
-.media-fullscreen { font-size:1.3rem!important; }
+.media-fullscreen svg { display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 @media (hover:hover) {
   .media-strip { opacity:0; transition:opacity .15s; }
   :is(.demo-media,.film-media):is(:hover,:focus-within) .media-strip { opacity:1; }
