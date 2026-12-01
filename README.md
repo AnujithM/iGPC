@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anujithm.github.io/iGPC/#project-film"><img src="assets/films/project-film-017.jpg" width="100%" alt="Watch the iGPC project film: the Unitree G1 stands in front of a sofa."></a>
+  <a href="https://anujithm.github.io/iGPC/#project-film"><img src="assets/project-film-017.jpg" width="100%" alt="Watch the iGPC project film: the Unitree G1 stands in front of a sofa."></a>
 </p>
 
 **iGPC** teaches a humanoid *where to make contact* while retaining a pretrained prior for *how to move*. In simulation, task-specific experts learn to reach for a rail, brace against it after a push, and push a box. On the Unitree G1, perceptive students use onboard depth, LiDAR, and proprioceptive history to reproduce the experts’ motion tokens and joint targets without a reference motion at execution time.
