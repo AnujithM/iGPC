@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://anujithm.github.io/iGPC/">
   <title>iGPC · Object-Aware Humanoid Interaction</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=nav-wave1">
+  <link rel="stylesheet" href="styles.css?v=result-charts3">
   <script src="script.js?v=rail2" defer></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a href="#top" class="wordmark" aria-label="iGPC home"><span>i</span>GPC<span class="wordmark-dot">.</span></a>
-      <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#simulation">Simulation</a><a href="#real-world">Real world</a><a href="#project-film">Film</a></div>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#project-film">Film</a><a href="#method">Method</a><a href="#real-world">Real world</a><a href="#simulation">Simulation</a></div>
       <a class="nav-try" href="#rail-lab">
         <svg class="nav-try-wave" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path d="M0 8q6-10 12 0t12 0t12 0t12 0"/></svg>
         Try iGPC
@@ -68,11 +68,25 @@
 
     <section class="overview section wrap" id="overview" aria-labelledby="overview-title">
       <div class="section-intro reveal"><p class="eyebrow">THE IDEA</p><h2 id="overview-title">Beyond motion.<br><span class="muted-heading">Into interaction.</span></h2></div>
-      <div class="overview-copy reveal"><p class="lead">A humanoid should do more than reproduce a motion. It should reach a target, use a support, and move an object in the world around it.</p><p>iGPC turns a generative human-motion prior into object-aware, whole-body control. Task-specific adapters build on a retained GPC motor prior, while perceptive students use depth, LiDAR, and proprioceptive history to act on the Unitree G1.</p><p>The result is purposeful interaction <strong>without a prescribed motion reference at execution.</strong></p><a class="text-link" href="#method">Explore the method <span aria-hidden="true">↓</span></a></div>
+      <div class="overview-copy reveal"><p class="lead">Pretraining with human–object interaction motions and scene affordances prepares humanoids to learn contact-rich tasks.</p><p>iGPC extends GPC through human–object interaction and affordance pretraining, pairing human motions with scene geometry and contact information. Task-specific adapters then learn whole-body interaction skills. These skills transfer to perceptive policies that use depth, LiDAR, and proprioceptive history to control the Unitree G1 while retaining the pretrained motion prior.</p><p>The result is purposeful interaction <strong>without a prescribed motion reference at execution.</strong></p><a class="text-link" href="#method">Explore the method <span aria-hidden="true">↓</span></a></div>
     </section>
 
+    <section class="film-section" id="project-film" aria-labelledby="film-title"><div class="wrap section">
+      <div class="section-heading reveal"><div><p class="eyebrow">THE COMPLETE STORY</p><h2 id="film-title">The project film.</h2></div></div>
+      <div class="highlight-shell reveal" id="highlight"><div class="film-media"><video id="highlight-video" class="highlight-video" controls muted playsinline preload="none" poster="assets/films/project-film-017.jpg" aria-label="Complete iGPC project video with audio"><source src="assets/films/project-film.mp4?v=20261201-centered-tv" type="video/mp4">Your browser does not support video. <a href="assets/films/project-film.mp4?v=20261201-centered-tv">Open the project film.</a></video><p class="video-error" hidden>Video could not load. <a href="assets/films/project-film.mp4?v=20261201-centered-tv" target="_blank" rel="noopener">Open the full film ↗</a></p></div><div class="highlight-caption"><span>iGPC · Full project video</span><a class="clip-link" href="assets/films/project-film.mp4?v=20261201-centered-tv" target="_blank" rel="noopener">Open video ↗</a></div></div>
+      <div class="video-chapters" aria-label="Project film chapters">
+        <button type="button" data-seek="0"><span>0:00</span> Opening</button>
+        <button type="button" data-seek="8.3"><span>0:08</span> Motion Prior</button>
+        <button type="button" data-seek="24.483"><span>0:24</span> iGPC: Object Interaction</button>
+        <button type="button" data-seek="35.367"><span>0:35</span> Training Skills</button>
+        <button type="button" data-seek="51.467"><span>0:51</span> Learning from Experts</button>
+        <button type="button" data-seek="71.217"><span>1:11</span> One Foundation</button>
+        <button type="button" data-seek="103.5"><span>1:44</span> Robustness</button>
+      </div>
+    </div></section>
+
     <section class="section wrap method-section" id="method" aria-labelledby="method-title">
-      <div class="section-heading reveal"><div><p class="eyebrow">HOW IT WORKS</p><h2 id="method-title">A reusable prior.<br>New ways to interact.</h2></div><p>Preserve the motor knowledge.<br>Learn the task. Ground it in perception.</p></div>
+      <div class="section-heading reveal"><div><p class="eyebrow">HOW IT WORKS</p><h2 id="method-title">A reusable prior.<br>New ways to interact.</h2></div><p>Retain the motion prior.<br>Learn the task. Ground control in perception.</p></div>
       <figure class="method-figure reveal"><button class="figure-button" type="button" data-figure="assets/images/method-overview.png" data-caption="iGPC method overview from the paper" aria-label="Expand the iGPC method overview"><img src="assets/images/method-overview.png" width="4637" height="2600" alt="iGPC training pipeline: a pretrained GPC motion prior, object-aware task adaptation, and perceptive student distillation" loading="lazy"><span class="expand-hint">Expand figure ↗</span></button><figcaption>From the pretrained GPC motion prior to object-aware experts and deployable perceptive students.</figcaption></figure>
       <div class="method-steps reveal">
         <article><span class="step-index">01</span><h3>Reuse motion knowledge</h3><p>Start from the pretrained GPC generative motor prior and decoder, retaining the structure of natural whole-body motion.</p></article>
@@ -80,28 +94,6 @@
         <article><span class="step-index">03</span><h3>Transfer to perception</h3><p>Distill privileged experts using depth, LiDAR, and proprioceptive history, then calibrate prior inputs and refine the task adapter.</p></article>
       </div>
     </section>
-
-    <section class="simulation-section" id="simulation" aria-labelledby="sim-title"><div class="wrap section">
-      <div class="section-heading reveal"><div><p class="eyebrow">CONTROLLED SIMULATION EXPERIMENTS</p><h2 id="sim-title">Simulation results.</h2></div><p>Reaching, object motion, and support-aware behavior.<br>Motion-prior and perceptive policies in action.</p></div>
-      <div class="demo-grid grid-two">
-          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-reaching.jpg" aria-label="Simulation rail-reaching comparison"><source src="assets/films/sim-reaching.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-reaching.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Reaching and contact</h3><a class="clip-link" href="assets/films/sim-reaching.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
-          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-pushing.jpg" aria-label="Simulation box-pushing comparison"><source src="assets/films/sim-pushing.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-pushing.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Sustained box pushing</h3><a class="clip-link" href="assets/films/sim-pushing.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
-          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-stabilization.jpg" aria-label="Simulation support-assisted stabilization"><source src="assets/films/sim-stabilization.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-stabilization.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Recovery after a push</h3><a class="clip-link" href="assets/films/sim-stabilization.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
-          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-sitting.jpg" aria-label="Simulation sofa sitting demonstration"><source src="assets/films/sim-sitting.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-sitting.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Support-aware sitting</h3><a class="clip-link" href="assets/films/sim-sitting.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
-      </div>
-    <div class="evaluation-inline" id="evaluation" aria-labelledby="evaluation-title">
-      <div class="quantitative-results">
-        <div class="section-heading reveal"><div><p class="eyebrow">QUANTITATIVE EVALUATION</p><h3 class="quantitative-title" id="evaluation-title">Measured in simulation.</h3></div><p>Perceptive student performance across<br>three complementary tasks.</p></div>
-        <div class="metrics-grid">
-          <article class="metric"><p class="metric-name">Commanded reaching</p><p class="metric-value">95.95<span>%</span></p><h3>Rail-contact success</h3><p>Perceptive student, compared with 99.32% for the privileged expert.</p><span class="metric-detail">2,048 matched trials per method</span></article>
-          <article class="metric"><p class="metric-name">Support-assisted stabilization</p><p class="metric-value">4.88<span>%</span></p><h3>Fall rate after two pushes</h3><p>Compared with 18.36% for leg-only GPC at a push Δv of 2.0–2.5 m/s.</p><span class="metric-detail">512 matched trials per method</span></article>
-          <article class="metric"><p class="metric-name">Box pushing</p><p class="metric-value">67.59<span>m</span></p><h3>Forward displacement</h3><p>Mean student performance over episodes of up to 60 seconds.</p><span class="metric-detail">±1.05 m across four seed means</span></article>
-        </div>
-        <details class="benchmark-details"><summary>Evaluation details and comparisons <span aria-hidden="true">+</span></summary><div class="benchmark-content"><div class="table-scroll"><table><caption>Simulation results reported in the paper</caption><thead><tr><th scope="col">Task / metric</th><th scope="col">iGPC student</th><th scope="col">Comparison</th></tr></thead><tbody><tr><th scope="row">Reaching · rail-contact success ↑</th><td>95.95%</td><td>Expert: 99.32%</td></tr><tr><th scope="row">Reaching · body collision ↓</th><td>5.22%</td><td>MLP: 50.73%</td></tr><tr><th scope="row">Two-push stabilization · fall rate ↓</th><td>4.88%</td><td>Leg-only GPC: 18.36%</td></tr><tr><th scope="row">Box pushing · forward displacement ↑</th><td>67.59 ± 1.05 m</td><td>VisualMimic: 45.17 ± 0.07 m</td></tr></tbody></table></div><p>Stabilization uses two pushes with Δv 2.0–2.5 m/s. Box pushing uses a 3.8 kg box, effective friction 0.6, and four seeds with 128 trials per seed. The box comparison matches shared reset and box conditions, while retaining each method’s native simulator and control interface.</p></div></details>
-      </div>
-    </div>
-
-    </div></section>
 
     <section class="world-section" id="real-world" aria-labelledby="world-title"><div class="wrap section">
       <div class="section-heading reveal"><div><p class="eyebrow">PERCEPTIVE CONTROL ON UNITREE G1</p><h2 id="world-title">Real-world results.</h2></div><p>From a reaching command to physical contact.<br>Four ways to interact with the environment.</p></div>
@@ -113,25 +105,57 @@
       </div><p class="section-note">Qualitative demonstrations on Unitree G1. Numerical benchmarks are reported in the simulation section.</p>
     </div></section>
 
-    <section class="wrap section" id="rail-lab" aria-labelledby="rail-lab-title">
-      <div class="section-heading reveal"><div><p class="eyebrow">INTERACTIVE SIMULATION</p><h2 id="rail-lab-title">Contact becomes balance.</h2></div></div>
-      <iframe id="rail-playground" class="rail-playground" title="Interactive G1 rail stabilization: drag the robot toward the rail" loading="lazy" src="assets/rail-lab/index.html?v=reset1" allow="fullscreen"></iframe>
-      <p class="rail-note">Drag the robot toward the rail to test its response. Browser behavior may differ from the native policy.</p>
+    <section class="simulation-section" id="simulation" aria-labelledby="sim-title"><div class="wrap section">
+      <div class="section-heading reveal"><div><p class="eyebrow">CONTROLLED SIMULATION EXPERIMENTS</p><h2 id="sim-title">Simulation results.</h2></div><p>Rail reaching, box pushing, reactive stabilization, and sofa sitting.<br>Perceptive whole-body control of a simulated Unitree G1.</p></div>
+      <div class="demo-grid grid-two">
+          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-reaching.jpg" aria-label="Rail reaching in simulation: iGPC vs. the MLP student."><source src="assets/films/sim-reaching.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-reaching.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Commanded rail reaching</h3><p>The iGPC student and the direct-action MLP student reach for the upper rail with the commanded hand.</p><a class="clip-link" href="assets/films/sim-reaching.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
+          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-pushing.jpg" aria-label="Simulation box-pushing comparison"><source src="assets/films/sim-pushing.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-pushing.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Directional box pushing</h3><p>In this clip, iGPC pushes the box in the target direction, while the MLP student’s box drifts sideways.</p><a class="clip-link" href="assets/films/sim-pushing.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
+          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-stabilization.jpg" aria-label="Simulation support-assisted stabilization"><source src="assets/films/sim-stabilization.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-stabilization.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Reactive stabilization</h3><p>After a push, the G1 grasps the nearby rail to regain its balance.</p><a class="clip-link" href="assets/films/sim-stabilization.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
+          <article class="demo-card reveal"><div class="demo-media"><video controls muted loop playsinline preload="none" poster="assets/films/sim-sitting.jpg" aria-label="Simulation sofa sitting demonstration"><source src="assets/films/sim-sitting.mp4" type="video/mp4"></video><p class="video-error" hidden>Video could not load. <a href="assets/films/sim-sitting.mp4" target="_blank" rel="noopener">Open the clip ↗</a></p></div><div class="demo-copy"><h3>Sofa sitting</h3><p>The G1 lowers onto the cushion and holds a seated posture with its feet on the floor.</p><a class="clip-link" href="assets/films/sim-sitting.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    <section class="evaluation-inline" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="quantitative-results">
+        <div class="section-heading"><div><p class="eyebrow">QUANTITATIVE EVALUATION</p><h3 class="quantitative-title" id="evaluation-title">Selected simulation results.</h3></div></div>
+        <div class="result-charts">
+          <article class="result-chart" style="--scale:100">
+            <header><h4>Rail reaching</h4><p>Upper-rail contact success · higher is better</p></header>
+            <dl>
+              <div class="result-series" style="--value:95.95"><dt>iGPC perceptive student</dt><dd>95.95%</dd></div>
+              <div class="result-series baseline" style="--value:46.53"><dt>Direct-action MLP student</dt><dd>46.53%</dd></div>
+              <div class="result-series expert" style="--value:99.32"><dt>iGPC privileged expert</dt><dd>99.32%</dd></div>
+            </dl>
+            <div class="result-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </article>
+          <article class="result-chart" style="--scale:20">
+            <header><h4>Reactive stabilization</h4><p>Fall rate after two pushes · lower is better</p></header>
+            <dl>
+              <div class="result-series" style="--value:4.88"><dt>iGPC perceptive student</dt><dd>4.88%</dd></div>
+              <div class="result-series baseline" style="--value:18.36"><dt>Leg-only GPC</dt><dd>18.36%</dd></div>
+              <div class="result-series expert" style="--value:4.69"><dt>iGPC privileged expert</dt><dd>4.69%</dd></div>
+            </dl>
+            <div class="result-axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span></div>
+          </article>
+          <article class="result-chart" style="--scale:80">
+            <header><h4>Box pushing</h4><p>Mean forward displacement · 60 s benchmark</p></header>
+            <dl>
+              <div class="result-series" style="--value:67.59"><dt>iGPC perceptive student</dt><dd>67.59 m</dd></div>
+              <div class="result-series baseline" style="--value:45.17"><dt>VisualMimic</dt><dd>45.17 m</dd></div>
+              <div class="result-series expert" style="--value:66.08"><dt>iGPC privileged expert</dt><dd>66.08 m</dd></div>
+            </dl>
+            <div class="result-axis" aria-hidden="true"><span>0 m</span><span>40 m</span><span>80 m</span></div>
+          </article>
+        </div>
+        <a class="text-link result-source" href="https://arxiv.org/html/2610.08120v2#S5.SS3">Evaluation protocols and full results in the paper</a>
+      </div>
     </section>
 
-    <section class="film-section" id="project-film" aria-labelledby="film-title"><div class="wrap section">
-      <div class="section-heading reveal"><div><p class="eyebrow">THE COMPLETE STORY</p><h2 id="film-title">The project film.</h2></div></div>
-      <div class="highlight-shell reveal" id="highlight"><div class="film-media"><video id="highlight-video" class="highlight-video" controls muted playsinline preload="none" poster="assets/films/project-film-017.jpg" aria-label="Complete iGPC project video with audio"><source src="assets/films/project-film.mp4" type="video/mp4">Your browser does not support video. <a href="assets/films/project-film.mp4">Open the project film.</a></video><p class="video-error" hidden>Video could not load. <a href="assets/films/project-film.mp4" target="_blank" rel="noopener">Open the full film ↗</a></p></div><div class="highlight-caption"><span>iGPC · Full project video</span><a class="clip-link" href="assets/films/project-film.mp4" target="_blank" rel="noopener">Open video ↗</a></div></div>
-      <div class="video-chapters" aria-label="Project film chapters">
-        <button type="button" data-seek="0"><span>0:00</span> Opening</button>
-        <button type="button" data-seek="28.8"><span>0:29</span> Motion tokens</button>
-        <button type="button" data-seek="34.4833"><span>0:34</span> Object contact</button>
-        <button type="button" data-seek="45.3667"><span>0:45</span> Simulation</button>
-        <button type="button" data-seek="61.4667"><span>1:01</span> Onboard sensing</button>
-        <button type="button" data-seek="81.2167"><span>1:21</span> Real robot</button>
-        <button type="button" data-seek="113.5"><span>1:54</span> Sofa + LiDAR</button>
-      </div>
     </div></section>
+
+    <section class="wrap section" id="rail-lab" aria-labelledby="rail-lab-title">
+      <div class="section-heading reveal"><div><p class="eyebrow">INTERACTIVE SIMULATION</p><h2 id="rail-lab-title">Contact becomes balance.</h2></div></div>
+      <iframe id="rail-playground" class="rail-playground" title="Interactive G1 rail stabilization: drag the robot toward the rail" loading="lazy" src="assets/rail-lab/cal149-r3/index.html" allow="fullscreen"></iframe>
+      <p class="rail-note">Drag the robot toward the rail to test its response. Browser behavior may differ from the native policy.</p>
+    </section>
 
     <section class="wrap citation-section" id="citation" aria-labelledby="citation-title">
       <div class="citation-header"><h2 id="citation-title">Citation</h2>

@@ -1,8 +1,7 @@
 name: Publish project site
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [gh-pages]
 permissions:
   contents: read
   pages: write
@@ -25,32 +24,50 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: AnujithM/iGPC-rail-playground
-          ref: 65d8f417f07bd6796c0350770016f0bd94e25245
+          ref: bb62aff8d9d510d30c5713b9fdba82af691d7641
           ssh-key: ${{ secrets.RAIL_BUILD_SSH_KEY }}
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 2
           path: _rail_distribution
       - name: Assemble site and verified browser build
         shell: bash
         run: |
           set -euo pipefail
-          lab=_site/assets/rail-lab
+          lab=_site/assets/rail-lab/cal149-r3
           mkdir -p "$lab"
           cp index.html styles.css script.js .nojekyll LICENSE CITATION.cff README.md _site/
           rsync -a --exclude='/rail-lab/' assets/ _site/assets/
           # Export only the approved static tree, never repository metadata or development files.
-          test "$(git -C _rail_distribution rev-parse HEAD:rail-lab)" = 21dce329bddeb1225bb7d41f7b43ef9370c4ba6c
+          test "$(git -C _rail_distribution rev-parse HEAD:rail-lab)" = eb93d2c55655501f1517c1b4d8f4964385b9612f
           git -C _rail_distribution archive HEAD:rail-lab | tar --no-same-owner --no-same-permissions -xf - -C "$lab"
-          jq -e '.policy == "rail-expert-e250" and .maxHorizontalPushMps == 1.5' "$lab/release.json"
-          jq -e '.policy == "rail-expert-e250" and (.shards | length == 41)' "$lab/runtime/expert/gpu32/weights.json"
+          mv "$lab/entry.html" "$lab/../index.html"
+          cp "$lab/release.json" "$lab/../release.json"
+          jq -e '.policy == "rail-expert-e250" and .storage == "cal149-v1" and .modelBytes == 149778520 and .maxHorizontalPushMps == 1.5' "$lab/release.json"
+          jq -e '.storage == "cal149-v1" and (.shards | length == 41) and all(.shards[]; (.file | endswith(".qpack")))' "$lab/runtime/expert/gpu32/weights.json"
+          test "$(find "$lab/runtime/expert" -type f -printf '%s\n' | awk '{n+=$1}END{printf "%.0f",n}')" = 149778520
           test -f "$lab/runtime/expert/models/features/manifest.json"
           test -f "$lab/runtime/rail_expert_tab.mjs"
           test -s "$lab/runtime/cpu_dense.wasm"
           test -s "$lab/runtime/rail_cpu_prior.mjs"
           test -s "$lab/runtime/rail_cpu_worker.mjs"
           test -s "$lab/runtime/rail_cpu_core.mjs"
+          test -s "$lab/runtime/rail_cpu_pool.mjs"
+          test -s "$lab/runtime/rail_cpu_rows.mjs"
+          test -s "$lab/runtime/rail_cpu_layout.mjs"
           test ! -e "$lab/runtime/models/sensors"
           test ! -e "$lab/runtime/rail_standalone.mjs"
+          # Version executable code, not the 150 MB model or simulator data.
+          # R2 modules remain valid for a tab already running the previous build.
+          old="$lab/../cal149-r2"
+          mkdir -p "$old/runtime" "$lab/../cal149-r1"
+          test "$(git -C _rail_distribution rev-parse HEAD^:rail-lab)" = cbec5e657e38d6ebc061f42912de2b10a99c1836
+          git -C _rail_distribution archive HEAD^:rail-lab -- . ':(exclude)runtime/expert' ':(exclude)runtime/mujoco' ':(exclude)runtime/ort' ':(exclude)runtime/scene' | tar -xf - -C "$old"
+          for asset in expert mujoco ort scene; do mv "$lab/runtime/$asset" "$old/runtime/"; done
+          sed -i 's|<html lang="en">|<html lang="en" data-asset-base="../cal149-r2/runtime/">|' "$lab/index.html"
+          grep -q 'data-asset-base="../cal149-r2/runtime/"' "$lab/index.html"
+          for v in cal149-r1 cal149-r2; do
+            sed 's|cal149-r3/index.html|../cal149-r3/index.html|g' "$lab/../index.html" > "$lab/../$v/index.html"
+          done
           test "$(du -sb _site | cut -f1)" -lt 1000000000
       - uses: actions/upload-pages-artifact@v3
         with:
