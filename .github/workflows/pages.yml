@@ -24,21 +24,21 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: AnujithM/iGPC-rail-playground
-          ref: 9d3283be9ee74516662b3af4554781127d25f23a
+          ref: f09df4e56d9534ce387bb4262b947f42635717cb
           ssh-key: ${{ secrets.RAIL_BUILD_SSH_KEY }}
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
           path: _rail_distribution
       - name: Assemble site and verified browser build
         shell: bash
         run: |
           set -euo pipefail
-          lab=_site/assets/rail-lab/cal149-r4
+          lab=_site/assets/rail-lab/cal149-r5
           mkdir -p "$lab"
           cp index.html styles.css script.js .nojekyll LICENSE CITATION.cff README.md _site/
           rsync -a --exclude='/rail-lab/' assets/ _site/assets/
           # Export only the approved static tree, never repository metadata or development files.
-          test "$(git -C _rail_distribution rev-parse HEAD:rail-lab)" = d2e9243965cbf9bbfe7e66c67777b3b01381022b
+          test "$(git -C _rail_distribution rev-parse HEAD:rail-lab)" = 0d04c2b5bf60b4ff61bde00de261aa3213fabb09
           git -C _rail_distribution archive HEAD:rail-lab | tar --no-same-owner --no-same-permissions -xf - -C "$lab"
           mv "$lab/entry.html" "$lab/../index.html"
           cp "$lab/release.json" "$lab/../release.json"
@@ -57,20 +57,22 @@ jobs:
           test ! -e "$lab/runtime/models/sensors"
           test ! -e "$lab/runtime/rail_standalone.mjs"
           # Version executable code, not the 150 MB model or simulator data.
-          # Keep old executables available to already-open R2 and R3 tabs.
+          # Keep old executables available to already-open R2, R3 and R4 tabs.
           old="$lab/../cal149-r2"
           prev="$lab/../cal149-r3"
-          mkdir -p "$old/runtime" "$lab/../cal149-r1" "$prev"
-          test "$(git -C _rail_distribution rev-parse HEAD^:rail-lab)" = eb93d2c55655501f1517c1b4d8f4964385b9612f
-          test "$(git -C _rail_distribution rev-parse HEAD~2:rail-lab)" = cbec5e657e38d6ebc061f42912de2b10a99c1836
-          for pair in "HEAD^:$prev" "HEAD~2:$old"; do
+          prev4="$lab/../cal149-r4"
+          mkdir -p "$old/runtime" "$lab/../cal149-r1" "$prev" "$prev4"
+          test "$(git -C _rail_distribution rev-parse HEAD^:rail-lab)" = d2e9243965cbf9bbfe7e66c67777b3b01381022b
+          test "$(git -C _rail_distribution rev-parse HEAD~2:rail-lab)" = eb93d2c55655501f1517c1b4d8f4964385b9612f
+          test "$(git -C _rail_distribution rev-parse HEAD~3:rail-lab)" = cbec5e657e38d6ebc061f42912de2b10a99c1836
+          for pair in "HEAD^:$prev4" "HEAD~2:$prev" "HEAD~3:$old"; do
             git -C _rail_distribution archive "${pair%%:*}:rail-lab" -- . ':(exclude)runtime/expert' ':(exclude)runtime/mujoco' ':(exclude)runtime/ort' ':(exclude)runtime/scene' | tar -xf - -C "${pair#*:}"
           done
           for asset in expert mujoco ort scene; do mv "$lab/runtime/$asset" "$old/runtime/"; done
           sed -i 's|<html lang="en">|<html lang="en" data-asset-base="../cal149-r2/runtime/">|' "$lab/index.html"
           grep -q 'data-asset-base="../cal149-r2/runtime/"' "$lab/index.html"
-          for v in cal149-r1 cal149-r2 cal149-r3; do
-            sed 's|cal149-r4/index.html|../cal149-r4/index.html|g' "$lab/../index.html" > "$lab/../$v/index.html"
+          for v in cal149-r1 cal149-r2 cal149-r3 cal149-r4; do
+            sed 's|cal149-r5/index.html|../cal149-r5/index.html|g' "$lab/../index.html" > "$lab/../$v/index.html"
           done
           test "$(du -sb _site | cut -f1)" -lt 1000000000
       - uses: actions/upload-pages-artifact@v3
